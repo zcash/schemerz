@@ -8,6 +8,9 @@ and this library adheres to Rust's notion of
 
 <!-- next-header -->
 ## [Unreleased]
+### Changed
+- MSRV is now 1.89.
+- Migrated to `rusqlite 0.42`.
 
 ## [0.371.0] - 2026-10-14
 ### Changed

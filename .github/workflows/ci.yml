@@ -40,6 +40,15 @@ jobs:
       - run: cargo build --tests
       - run: cargo test -- --nocapture --quiet
 
+  # The pinned toolchain is the MSRV of `schemerz-rusqlite`. The other crates have a lower MSRV.
+  msrv-core:
+    name: Build schemerz and schemerz-postgres on their MSRV
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.82.0 --profile minimal
+      - run: cargo +1.82.0 build --tests -p schemerz -p schemerz-postgres
+
   clippy-msrv:
     name: Clippy (MSRV)
     runs-on: ubuntu-latest
